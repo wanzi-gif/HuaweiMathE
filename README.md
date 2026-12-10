@@ -37,9 +37,9 @@
 
 ```
 ├── README.md                         本文件
-├── 问题五_高熵相似案例分析.md          问题五（自研扩展）方法与评测说明
 ├── python_achieve/                   全部代码
 │   ├── common.py                     预处理与 15 维特征提取（与论文 3.2/3.3 节一致）
+│   ├── eval_agent.py                 Agent 评测：100 条用例，Agent vs 本地规则
 │   ├── models.py                     OneDCNN / DANN1DCNN 模型定义
 │   ├── q1_feature_extraction.py      问题一：数据分析与特征提取
 │   ├── q2_source_diagnosis.py        问题二：多模型源域诊断
@@ -51,7 +51,7 @@
 │   ├── q5_evaluate.py                问题五评测复算
 │   ├── q5_chat_server.py             证据数据层 + 本地关键词问答
 │   ├── llm/                          LLM 客户端（磁盘缓存 + 严格 JSON）与机理知识
-│   ├── output/                       各问题产物：特征、指标、图、逐文件报告
+│   ├── output/                       各问题产物：特征、指标、图、逐文件报告；问题五评测见 q5_entropy/offline/evaluation.md
 │   └── webapp/
 │       ├── backend/                  FastAPI：接口 / 上传预测 / ReAct 对话 / 任务队列
 │       │   ├── main.py               路由定义与证据查询工具
@@ -66,10 +66,10 @@
 ## 🚀 快速开始
 
 ```bash
-# 环境要求：Python ≥ 3.9（含 PyTorch，CUDA 可选）
+# 1) 算法依赖（Python ≥ 3.9，PyTorch 按需选 CUDA 版本）
 pip install numpy pandas scipy PyWavelets scikit-learn imbalanced-learn torch shap matplotlib
 
-# 按顺序复现（数据放入 data/ 下：data/源域数据集、data/目标域数据集）
+# 2) 按顺序复现（数据放入 data/ 下：data/源域数据集、data/目标域数据集）
 cd python_achieve
 python q1_feature_extraction.py     # 特征提取
 python q2_source_diagnosis.py       # 源域多模型诊断
@@ -77,10 +77,23 @@ python q3_transfer_diagnosis.py     # 迁移诊断
 python q4_shap_explain.py           # SHAP 分析
 python q5_entropy_case_analysis.py  # 问题五（自研）
 
-# Web 工作台（可选）
+# 3) Web 工作台（可选）
+pip install fastapi uvicorn requests python-dotenv langchain-core langchain-openai
 cd webapp/frontend && npm install && npm run build && cd ../..
 python webapp/backend/main.py       # 打开 http://127.0.0.1:8010
+
+# 4) Agent 评测（可选，约 10 分钟）
+python eval_agent.py
 ```
+
+**LLM 配置（可选）**：在 `python_achieve/.env` 中填写下列任一 Key。未配置时系统自动降级为本地规则问答，全部页面与证据链仍可离线使用。
+
+```ini
+LLM_API_KEY=你的 API Key
+LLM_BASE_URL=https://api-inference.modelscope.cn/v1
+LLM_MODEL=Qwen/Qwen3.5-27B
+```
+
 
 ## 📊 方法概览
 
