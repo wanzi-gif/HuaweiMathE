@@ -1,0 +1,1208 @@
+[
+  {
+    "file": "O",
+    "initial": "N",
+    "counts": {
+      "B": 72,
+      "IR": 0,
+      "N": 137,
+      "OR": 38
+    },
+    "total": 247,
+    "entropy_bits": 1.4055079563608117,
+    "entropy_normalized": 0.7027539781804059,
+    "selected": true,
+    "candidates": [
+      "N",
+      "B"
+    ],
+    "runner_up_tied": false,
+    "report": "case_O.md",
+    "analysis_source": "template",
+    "analysis_error": "RuntimeError",
+    "evidence": {
+      "neighbors": {
+        "N": [
+          {
+            "case": "S081",
+            "source_path": "48kHz_Normal_data\\N_2_(1750rpm).mat",
+            "distance": 0.7162848174372779,
+            "features": {
+              "Kurtosis": 2.6771167978502035,
+              "Crest_Factor": 3.091621465591035,
+              "Skewness": 0.0239615158126071,
+              "Envelope_Kurtosis": 61.81359393821903,
+              "WPE_Entropy": 0.0112400592937235,
+              "R_BPFO": 0.3922983131347173,
+              "R_BPFI": 0.2953202596740777,
+              "R_BSF": 0.3108526024247288
+            }
+          },
+          {
+            "case": "S082",
+            "source_path": "48kHz_Normal_data\\N_3.mat",
+            "distance": 0.7230633055512738,
+            "features": {
+              "Kurtosis": 2.714513358071035,
+              "Crest_Factor": 3.1041169692525314,
+              "Skewness": 0.0529952790276867,
+              "Envelope_Kurtosis": 61.16923799605198,
+              "WPE_Entropy": 0.0082982993067876,
+              "R_BPFO": 0.3480438490691954,
+              "R_BPFI": 0.3397743643771653,
+              "R_BSF": 0.3081907825599999
+            }
+          },
+          {
+            "case": "S080",
+            "source_path": "48kHz_Normal_data\\N_1_(1772rpm).mat",
+            "distance": 1.550897168661038,
+            "features": {
+              "Kurtosis": 2.733398519711101,
+              "Crest_Factor": 3.144725409760661,
+              "Skewness": 0.06748875132423,
+              "Envelope_Kurtosis": 41.5706221332831,
+              "WPE_Entropy": 0.0647777023272066,
+              "R_BPFO": 0.2294145282648297,
+              "R_BPFI": 0.4196331626514653,
+              "R_BSF": 0.3373562327407476
+            }
+          }
+        ],
+        "B": [
+          {
+            "case": "S055",
+            "source_path": "48kHz_DE_data\\B\\0014\\B014_2.mat",
+            "distance": 2.89133013733326,
+            "features": {
+              "Kurtosis": 8.73889509431175,
+              "Crest_Factor": 7.170916497603854,
+              "Skewness": 0.11270342473782236,
+              "Envelope_Kurtosis": 11.934273400815457,
+              "WPE_Entropy": 0.8493549257349307,
+              "R_BPFO": 0.3344866621789103,
+              "R_BPFI": 0.2356981153027464,
+              "R_BSF": 0.39902708962628775
+            }
+          },
+          {
+            "case": "S034",
+            "source_path": "12kHz_FE_data\\B\\0014\\B014_3.mat",
+            "distance": 2.91367747941924,
+            "features": {
+              "Kurtosis": 10.140387748421444,
+              "Crest_Factor": 7.112958233046828,
+              "Skewness": 0.0246834050763105,
+              "Envelope_Kurtosis": 12.677939355896717,
+              "WPE_Entropy": 1.3477588102904865,
+              "R_BPFO": 0.2597977428134879,
+              "R_BPFI": 0.2504434481905755,
+              "R_BSF": 0.4676170937300241
+            }
+          },
+          {
+            "case": "S056",
+            "source_path": "48kHz_DE_data\\B\\0014\\B014_3.mat",
+            "distance": 2.9140720741042685,
+            "features": {
+              "Kurtosis": 9.590238752271464,
+              "Crest_Factor": 6.912536407580169,
+              "Skewness": 0.12112990705258256,
+              "Envelope_Kurtosis": 11.550358840420532,
+              "WPE_Entropy": 0.851868270350821,
+              "R_BPFO": 0.36264109011915135,
+              "R_BPFI": 0.26636055280777127,
+              "R_BSF": 0.371808360852329
+            }
+          }
+        ]
+      },
+      "facts": [
+        {
+          "id": "E01",
+          "metric": "Kurtosis",
+          "category": "N",
+          "target": 3.263049412641265,
+          "source_iqr": 4.975685331228933,
+          "median_abs_gap": {
+            "N": 0.5485360545702296,
+            "B": 6.327189339630199
+          },
+          "gap_difference_iqr": 1.1613783630551078,
+          "representative": {
+            "N": {
+              "case": "S080",
+              "value": 2.733398519711101
+            },
+            "B": {
+              "case": "S055",
+              "value": 8.73889509431175
+            }
+          }
+        },
+        {
+          "id": "E02",
+          "metric": "Crest_Factor",
+          "category": "ambiguous",
+          "target": 4.877016072290086,
+          "source_iqr": 2.287585320787745,
+          "median_abs_gap": {
+            "N": 1.7728991030375547,
+            "B": 2.235942160756742
+          },
+          "gap_difference_iqr": 0.20241564478991114,
+          "representative": {
+            "N": {
+              "case": "S080",
+              "value": 3.144725409760661
+            },
+            "B": {
+              "case": "S056",
+              "value": 6.912536407580169
+            }
+          }
+        },
+        {
+          "id": "E03",
+          "metric": "Skewness",
+          "category": "N",
+          "target": 0.0639076560756808,
+          "source_iqr": 0.0795552119305431,
+          "median_abs_gap": {
+            "N": 0.010912377047994103,
+            "B": 0.04879576866214155
+          },
+          "gap_difference_iqr": 0.4761899402294614,
+          "representative": {
+            "N": {
+              "case": "S080",
+              "value": 0.06748875132423
+            },
+            "B": {
+              "case": "S034",
+              "value": 0.0246834050763105
+            }
+          }
+        },
+        {
+          "id": "E04",
+          "metric": "Envelope_Kurtosis",
+          "category": "N",
+          "target": 75.54740969478385,
+          "source_iqr": 7.981241504781843,
+          "median_abs_gap": {
+            "N": 14.378171698731869,
+            "B": 63.613136293968395
+          },
+          "gap_difference_iqr": 6.16883533291633,
+          "representative": {
+            "N": {
+              "case": "S081",
+              "value": 61.81359393821903
+            },
+            "B": {
+              "case": "S034",
+              "value": 12.677939355896717
+            }
+          }
+        },
+        {
+          "id": "E05",
+          "metric": "WPE_Entropy",
+          "category": "N",
+          "target": 0.3139484622919539,
+          "source_iqr": 0.6446848202823099,
+          "median_abs_gap": {
+            "N": 0.3027084029982304,
+            "B": 0.5379198080588672
+          },
+          "gap_difference_iqr": 0.364847127868835,
+          "representative": {
+            "N": {
+              "case": "S080",
+              "value": 0.0647777023272066
+            },
+            "B": {
+              "case": "S055",
+              "value": 0.8493549257349307
+            }
+          }
+        },
+        {
+          "id": "E06",
+          "metric": "R_BPFO",
+          "category": "ambiguous",
+          "target": 0.3283141479319617,
+          "source_iqr": 0.4320704469307801,
+          "median_abs_gap": {
+            "N": 0.06398416520275563,
+            "B": 0.03432694218718968
+          },
+          "gap_difference_iqr": 0.0686397860030385,
+          "representative": {
+            "N": {
+              "case": "S082",
+              "value": 0.3480438490691954
+            },
+            "B": {
+              "case": "S055",
+              "value": 0.3344866621789103
+            }
+          }
+        },
+        {
+          "id": "E07",
+          "metric": "R_BPFI",
+          "category": "ambiguous",
+          "target": 0.2875683440489714,
+          "source_iqr": 0.23122385820863323,
+          "median_abs_gap": {
+            "N": 0.05220602032819388,
+            "B": 0.0371248958583959
+          },
+          "gap_difference_iqr": 0.06522304656031769,
+          "representative": {
+            "N": {
+              "case": "S081",
+              "value": 0.2953202596740777
+            },
+            "B": {
+              "case": "S056",
+              "value": 0.26636055280777127
+            }
+          }
+        },
+        {
+          "id": "E08",
+          "metric": "R_BSF",
+          "category": "ambiguous",
+          "target": 0.357880158780121,
+          "source_iqr": 0.2983935869329388,
+          "median_abs_gap": {
+            "N": 0.04702755635539224,
+            "B": 0.04114693084616672
+          },
+          "gap_difference_iqr": 0.019707613590727535,
+          "representative": {
+            "N": {
+              "case": "S080",
+              "value": 0.3373562327407476
+            },
+            "B": {
+              "case": "S056",
+              "value": 0.371808360852329
+            }
+          }
+        }
+      ]
+    },
+    "analysis": {
+      "N": {
+        "ids": [
+          "E04",
+          "E01"
+        ],
+        "analysis": ""
+      },
+      "B": {
+        "ids": [],
+        "analysis": ""
+      },
+      "ambiguous": {
+        "ids": [
+          "E08",
+          "E07"
+        ],
+        "analysis": ""
+      }
+    }
+  },
+  {
+    "file": "G",
+    "initial": "B",
+    "counts": {
+      "B": 183,
+      "IR": 5,
+      "N": 21,
+      "OR": 38
+    },
+    "total": 247,
+    "entropy_bits": 1.1522432547845691,
+    "entropy_normalized": 0.5761216273922846,
+    "selected": true,
+    "candidates": [
+      "B",
+      "OR"
+    ],
+    "runner_up_tied": false,
+    "report": "case_G.md",
+    "analysis_source": "template",
+    "analysis_error": "RuntimeError",
+    "evidence": {
+      "neighbors": {
+        "B": [
+          {
+            "case": "S034",
+            "source_path": "12kHz_FE_data\\B\\0014\\B014_3.mat",
+            "distance": 1.7574625568688502,
+            "features": {
+              "Kurtosis": 10.140387748421444,
+              "Crest_Factor": 7.112958233046828,
+              "Skewness": 0.0246834050763105,
+              "Envelope_Kurtosis": 12.677939355896717,
+              "WPE_Entropy": 1.3477588102904865,
+              "R_BPFO": 0.2597977428134879,
+              "R_BPFI": 0.2504434481905755,
+              "R_BSF": 0.4676170937300241
+            }
+          },
+          {
+            "case": "S055",
+            "source_path": "48kHz_DE_data\\B\\0014\\B014_2.mat",
+            "distance": 1.7626507968843532,
+            "features": {
+              "Kurtosis": 8.73889509431175,
+              "Crest_Factor": 7.170916497603854,
+              "Skewness": 0.11270342473782236,
+              "Envelope_Kurtosis": 11.934273400815457,
+              "WPE_Entropy": 0.8493549257349307,
+              "R_BPFO": 0.3344866621789103,
+              "R_BPFI": 0.2356981153027464,
+              "R_BSF": 0.39902708962628775
+            }
+          },
+          {
+            "case": "S004",
+            "source_path": "12kHz_DE_data\\B\\0014\\B014_3.mat",
+            "distance": 1.7932771445735762,
+            "features": {
+              "Kurtosis": 6.247064634288124,
+              "Crest_Factor": 6.186099115102963,
+              "Skewness": 0.0362172737472858,
+              "Envelope_Kurtosis": 10.405884354910627,
+              "WPE_Entropy": 1.194868231933225,
+              "R_BPFO": 0.2621599584902673,
+              "R_BPFI": 0.2768863097679603,
+              "R_BSF": 0.4293706000294685
+            }
+          }
+        ],
+        "OR": [
+          {
+            "case": "S072",
+            "source_path": "48kHz_DE_data\\OR\\Opposite\\0007\\OR007@12_3.mat",
+            "distance": 1.7590983423885342,
+            "features": {
+              "Kurtosis": 10.921494089734432,
+              "Crest_Factor": 6.758810255610901,
+              "Skewness": 0.0322927488019559,
+              "Envelope_Kurtosis": 13.82873828600742,
+              "WPE_Entropy": 0.6090275314764813,
+              "R_BPFO": 0.7707063804977241,
+              "R_BPFI": 0.1098648940678861,
+              "R_BSF": 0.1088968361393288
+            }
+          },
+          {
+            "case": "S071",
+            "source_path": "48kHz_DE_data\\OR\\Opposite\\0007\\OR007@12_2.mat",
+            "distance": 1.7677173453480481,
+            "features": {
+              "Kurtosis": 12.210909455682508,
+              "Crest_Factor": 6.797092760711307,
+              "Skewness": 0.0349168334641467,
+              "Envelope_Kurtosis": 14.401849328101864,
+              "WPE_Entropy": 0.5345772605094143,
+              "R_BPFO": 0.7821539654830152,
+              "R_BPFI": 0.12729673197534785,
+              "R_BSF": 0.0857952156304631
+            }
+          },
+          {
+            "case": "S044",
+            "source_path": "12kHz_FE_data\\OR\\Centered\\0007\\OR007@6_3.mat",
+            "distance": 1.8530593495481658,
+            "features": {
+              "Kurtosis": 14.34508334088259,
+              "Crest_Factor": 7.345509888270066,
+              "Skewness": 0.0226163194345741,
+              "Envelope_Kurtosis": 12.89518933303137,
+              "WPE_Entropy": 1.1608505016447344,
+              "R_BPFO": 0.3075437476102617,
+              "R_BPFI": 0.1301946393288457,
+              "R_BSF": 0.5506475360069233
+            }
+          }
+        ]
+      },
+      "facts": [
+        {
+          "id": "E01",
+          "metric": "Kurtosis",
+          "category": "B",
+          "target": 4.251107499114314,
+          "source_iqr": 4.975685331228933,
+          "median_abs_gap": {
+            "B": 4.487787595197437,
+            "OR": 7.959801956568194
+          },
+          "gap_difference_iqr": 0.6977962090125206,
+          "representative": {
+            "B": {
+              "case": "S004",
+              "value": 6.247064634288124
+            },
+            "OR": {
+              "case": "S072",
+              "value": 10.921494089734432
+            }
+          }
+        },
+        {
+          "id": "E02",
+          "metric": "Crest_Factor",
+          "category": "ambiguous",
+          "target": 6.718263646446675,
+          "source_iqr": 2.287585320787745,
+          "median_abs_gap": {
+            "B": 0.452652851157179,
+            "OR": 0.07882911426463224
+          },
+          "gap_difference_iqr": 0.16341411771422723,
+          "representative": {
+            "B": {
+              "case": "S034",
+              "value": 7.112958233046828
+            },
+            "OR": {
+              "case": "S072",
+              "value": 6.758810255610901
+            }
+          }
+        },
+        {
+          "id": "E03",
+          "metric": "Skewness",
+          "category": "ambiguous",
+          "target": 0.0385990277327305,
+          "source_iqr": 0.0795552119305431,
+          "median_abs_gap": {
+            "B": 0.01391562265642,
+            "OR": 0.006306278930774602
+          },
+          "gap_difference_iqr": 0.0956485884581497,
+          "representative": {
+            "B": {
+              "case": "S004",
+              "value": 0.0362172737472858
+            },
+            "OR": {
+              "case": "S071",
+              "value": 0.0349168334641467
+            }
+          }
+        },
+        {
+          "id": "E04",
+          "metric": "Envelope_Kurtosis",
+          "category": "ambiguous",
+          "target": 50.234142510049146,
+          "source_iqr": 7.981241504781843,
+          "median_abs_gap": {
+            "B": 38.29986910923369,
+            "OR": 36.405404224041725
+          },
+          "gap_difference_iqr": 0.23736468619035328,
+          "representative": {
+            "B": {
+              "case": "S034",
+              "value": 12.677939355896717
+            },
+            "OR": {
+              "case": "S071",
+              "value": 14.401849328101864
+            }
+          }
+        },
+        {
+          "id": "E05",
+          "metric": "WPE_Entropy",
+          "category": "OR",
+          "target": 0.7515638990754763,
+          "source_iqr": 0.6446848202823099,
+          "median_abs_gap": {
+            "B": 0.4433043328577486,
+            "OR": 0.21698663856606193
+          },
+          "gap_difference_iqr": 0.3510516878504776,
+          "representative": {
+            "B": {
+              "case": "S055",
+              "value": 0.8493549257349307
+            },
+            "OR": {
+              "case": "S072",
+              "value": 0.6090275314764813
+            }
+          }
+        },
+        {
+          "id": "E06",
+          "metric": "R_BPFO",
+          "category": "B",
+          "target": 0.3560789199526569,
+          "source_iqr": 0.4320704469307801,
+          "median_abs_gap": {
+            "B": 0.0939189614623896,
+            "OR": 0.4146274605450672
+          },
+          "gap_difference_iqr": 0.7422597434303503,
+          "representative": {
+            "B": {
+              "case": "S055",
+              "value": 0.3344866621789103
+            },
+            "OR": {
+              "case": "S044",
+              "value": 0.3075437476102617
+            }
+          }
+        },
+        {
+          "id": "E07",
+          "metric": "R_BPFI",
+          "category": "B",
+          "target": 0.284360789558205,
+          "source_iqr": 0.23122385820863323,
+          "median_abs_gap": {
+            "B": 0.03391734136762947,
+            "OR": 0.15706405758285713
+          },
+          "gap_difference_iqr": 0.5325865469475577,
+          "representative": {
+            "B": {
+              "case": "S004",
+              "value": 0.2768863097679603
+            },
+            "OR": {
+              "case": "S044",
+              "value": 0.1301946393288457
+            }
+          }
+        },
+        {
+          "id": "E08",
+          "metric": "R_BSF",
+          "category": "B",
+          "target": 0.3412277302798356,
+          "source_iqr": 0.2983935869329388,
+          "median_abs_gap": {
+            "B": 0.08814286974963287,
+            "OR": 0.2323308941405068
+          },
+          "gap_difference_iqr": 0.4832142200940761,
+          "representative": {
+            "B": {
+              "case": "S055",
+              "value": 0.39902708962628775
+            },
+            "OR": {
+              "case": "S044",
+              "value": 0.5506475360069233
+            }
+          }
+        }
+      ]
+    },
+    "analysis": {
+      "B": {
+        "ids": [
+          "E06",
+          "E01"
+        ],
+        "analysis": ""
+      },
+      "OR": {
+        "ids": [
+          "E05"
+        ],
+        "analysis": ""
+      },
+      "ambiguous": {
+        "ids": [
+          "E03",
+          "E02"
+        ],
+        "analysis": ""
+      }
+    }
+  },
+  {
+    "file": "L",
+    "initial": "B",
+    "counts": {
+      "B": 185,
+      "IR": 2,
+      "N": 31,
+      "OR": 29
+    },
+    "total": 247,
+    "entropy_bits": 1.1072048644745138,
+    "entropy_normalized": 0.5536024322372569,
+    "selected": true,
+    "candidates": [
+      "B",
+      "N"
+    ],
+    "runner_up_tied": false,
+    "report": "case_L.md",
+    "analysis_source": "template",
+    "analysis_error": "RuntimeError",
+    "evidence": {
+      "neighbors": {
+        "B": [
+          {
+            "case": "S034",
+            "source_path": "12kHz_FE_data\\B\\0014\\B014_3.mat",
+            "distance": 2.6773606259595546,
+            "features": {
+              "Kurtosis": 10.140387748421444,
+              "Crest_Factor": 7.112958233046828,
+              "Skewness": 0.0246834050763105,
+              "Envelope_Kurtosis": 12.677939355896717,
+              "WPE_Entropy": 1.3477588102904865,
+              "R_BPFO": 0.2597977428134879,
+              "R_BPFI": 0.2504434481905755,
+              "R_BSF": 0.4676170937300241
+            }
+          },
+          {
+            "case": "S055",
+            "source_path": "48kHz_DE_data\\B\\0014\\B014_2.mat",
+            "distance": 2.6885861709606096,
+            "features": {
+              "Kurtosis": 8.73889509431175,
+              "Crest_Factor": 7.170916497603854,
+              "Skewness": 0.11270342473782236,
+              "Envelope_Kurtosis": 11.934273400815457,
+              "WPE_Entropy": 0.8493549257349307,
+              "R_BPFO": 0.3344866621789103,
+              "R_BPFI": 0.2356981153027464,
+              "R_BSF": 0.39902708962628775
+            }
+          },
+          {
+            "case": "S056",
+            "source_path": "48kHz_DE_data\\B\\0014\\B014_3.mat",
+            "distance": 2.713947224814645,
+            "features": {
+              "Kurtosis": 9.590238752271464,
+              "Crest_Factor": 6.912536407580169,
+              "Skewness": 0.12112990705258256,
+              "Envelope_Kurtosis": 11.550358840420532,
+              "WPE_Entropy": 0.851868270350821,
+              "R_BPFO": 0.36264109011915135,
+              "R_BPFI": 0.26636055280777127,
+              "R_BSF": 0.371808360852329
+            }
+          }
+        ],
+        "N": [
+          {
+            "case": "S081",
+            "source_path": "48kHz_Normal_data\\N_2_(1750rpm).mat",
+            "distance": 1.0067798338887972,
+            "features": {
+              "Kurtosis": 2.6771167978502035,
+              "Crest_Factor": 3.091621465591035,
+              "Skewness": 0.0239615158126071,
+              "Envelope_Kurtosis": 61.81359393821903,
+              "WPE_Entropy": 0.0112400592937235,
+              "R_BPFO": 0.3922983131347173,
+              "R_BPFI": 0.2953202596740777,
+              "R_BSF": 0.3108526024247288
+            }
+          },
+          {
+            "case": "S082",
+            "source_path": "48kHz_Normal_data\\N_3.mat",
+            "distance": 1.0081441296726479,
+            "features": {
+              "Kurtosis": 2.714513358071035,
+              "Crest_Factor": 3.1041169692525314,
+              "Skewness": 0.0529952790276867,
+              "Envelope_Kurtosis": 61.16923799605198,
+              "WPE_Entropy": 0.0082982993067876,
+              "R_BPFO": 0.3480438490691954,
+              "R_BPFI": 0.3397743643771653,
+              "R_BSF": 0.3081907825599999
+            }
+          },
+          {
+            "case": "S080",
+            "source_path": "48kHz_Normal_data\\N_1_(1772rpm).mat",
+            "distance": 1.617257632651378,
+            "features": {
+              "Kurtosis": 2.733398519711101,
+              "Crest_Factor": 3.144725409760661,
+              "Skewness": 0.06748875132423,
+              "Envelope_Kurtosis": 41.5706221332831,
+              "WPE_Entropy": 0.0647777023272066,
+              "R_BPFO": 0.2294145282648297,
+              "R_BPFI": 0.4196331626514653,
+              "R_BSF": 0.3373562327407476
+            }
+          }
+        ]
+      },
+      "facts": [
+        {
+          "id": "E01",
+          "metric": "Kurtosis",
+          "category": "ambiguous",
+          "target": 5.773821325419229,
+          "source_iqr": 4.975685331228933,
+          "median_abs_gap": {
+            "B": 3.816417426852235,
+            "N": 3.059307967348194
+          },
+          "gap_difference_iqr": 0.15216184487234127,
+          "representative": {
+            "B": {
+              "case": "S055",
+              "value": 8.73889509431175
+            },
+            "N": {
+              "case": "S080",
+              "value": 2.733398519711101
+            }
+          }
+        },
+        {
+          "id": "E02",
+          "metric": "Crest_Factor",
+          "category": "B",
+          "target": 7.685396412473717,
+          "source_iqr": 2.287585320787745,
+          "median_abs_gap": {
+            "B": 0.5724381794268893,
+            "N": 4.581279443221186
+          },
+          "gap_difference_iqr": 1.752433549632075,
+          "representative": {
+            "B": {
+              "case": "S055",
+              "value": 7.170916497603854
+            },
+            "N": {
+              "case": "S080",
+              "value": 3.144725409760661
+            }
+          }
+        },
+        {
+          "id": "E03",
+          "metric": "Skewness",
+          "category": "N",
+          "target": 0.0607877096656045,
+          "source_iqr": 0.0795552119305431,
+          "median_abs_gap": {
+            "B": 0.05191571507221786,
+            "N": 0.007792430637917798
+          },
+          "gap_difference_iqr": 0.5546246859705757,
+          "representative": {
+            "B": {
+              "case": "S034",
+              "value": 0.0246834050763105
+            },
+            "N": {
+              "case": "S080",
+              "value": 0.06748875132423
+            }
+          }
+        },
+        {
+          "id": "E04",
+          "metric": "Envelope_Kurtosis",
+          "category": "N",
+          "target": 72.13017718499401,
+          "source_iqr": 7.981241504781843,
+          "median_abs_gap": {
+            "B": 60.195903784178554,
+            "N": 10.960939188942028
+          },
+          "gap_difference_iqr": 6.16883533291633,
+          "representative": {
+            "B": {
+              "case": "S034",
+              "value": 12.677939355896717
+            },
+            "N": {
+              "case": "S081",
+              "value": 61.81359393821903
+            }
+          }
+        },
+        {
+          "id": "E05",
+          "metric": "WPE_Entropy",
+          "category": "B",
+          "target": 0.8725701619940743,
+          "source_iqr": 0.6446848202823099,
+          "median_abs_gap": {
+            "B": 0.02321523625914368,
+            "N": 0.8613301027003508
+          },
+          "gap_difference_iqr": 1.300038158296008,
+          "representative": {
+            "B": {
+              "case": "S056",
+              "value": 0.851868270350821
+            },
+            "N": {
+              "case": "S080",
+              "value": 0.0647777023272066
+            }
+          }
+        },
+        {
+          "id": "E06",
+          "metric": "R_BPFO",
+          "category": "ambiguous",
+          "target": 0.3414118148180804,
+          "source_iqr": 0.4320704469307801,
+          "median_abs_gap": {
+            "B": 0.021229275301070938,
+            "N": 0.050886498316636886
+          },
+          "gap_difference_iqr": 0.0686397860030385,
+          "representative": {
+            "B": {
+              "case": "S055",
+              "value": 0.3344866621789103
+            },
+            "N": {
+              "case": "S082",
+              "value": 0.3480438490691954
+            }
+          }
+        },
+        {
+          "id": "E07",
+          "metric": "R_BPFI",
+          "category": "ambiguous",
+          "target": 0.291827041653659,
+          "source_iqr": 0.23122385820863323,
+          "median_abs_gap": {
+            "B": 0.04138359346308351,
+            "N": 0.04794732272350627
+          },
+          "gap_difference_iqr": 0.028386903113174013,
+          "representative": {
+            "B": {
+              "case": "S056",
+              "value": 0.26636055280777127
+            },
+            "N": {
+              "case": "S081",
+              "value": 0.2953202596740777
+            }
+          }
+        },
+        {
+          "id": "E08",
+          "metric": "R_BSF",
+          "category": "ambiguous",
+          "target": 0.3312672746224676,
+          "source_iqr": 0.2983935869329388,
+          "median_abs_gap": {
+            "B": 0.06775981500382017,
+            "N": 0.020414672197738792
+          },
+          "gap_difference_iqr": 0.15866675719381917,
+          "representative": {
+            "B": {
+              "case": "S056",
+              "value": 0.371808360852329
+            },
+            "N": {
+              "case": "S080",
+              "value": 0.3373562327407476
+            }
+          }
+        }
+      ]
+    },
+    "analysis": {
+      "B": {
+        "ids": [
+          "E02",
+          "E05"
+        ],
+        "analysis": ""
+      },
+      "N": {
+        "ids": [
+          "E04",
+          "E03"
+        ],
+        "analysis": ""
+      },
+      "ambiguous": {
+        "ids": [
+          "E07",
+          "E06"
+        ],
+        "analysis": ""
+      }
+    }
+  },
+  {
+    "file": "H",
+    "initial": "B",
+    "counts": {
+      "B": 179,
+      "IR": 8,
+      "N": 0,
+      "OR": 60
+    },
+    "total": 247,
+    "entropy_bits": 0.9928350054032485,
+    "entropy_normalized": 0.49641750270162427,
+    "selected": false,
+    "candidates": [
+      "B",
+      "OR"
+    ],
+    "runner_up_tied": false
+  },
+  {
+    "file": "N",
+    "initial": "OR",
+    "counts": {
+      "B": 62,
+      "IR": 0,
+      "N": 0,
+      "OR": 185
+    },
+    "total": 247,
+    "entropy_bits": 0.8128783998457951,
+    "entropy_normalized": 0.40643919992289756,
+    "selected": false,
+    "candidates": [
+      "OR",
+      "B"
+    ],
+    "runner_up_tied": false
+  },
+  {
+    "file": "B",
+    "initial": "B",
+    "counts": {
+      "B": 206,
+      "IR": 1,
+      "N": 10,
+      "OR": 30
+    },
+    "total": 247,
+    "entropy_bits": 0.8072939222046285,
+    "entropy_normalized": 0.40364696110231424,
+    "selected": false,
+    "candidates": [
+      "B",
+      "OR"
+    ],
+    "runner_up_tied": false
+  },
+  {
+    "file": "I",
+    "initial": "OR",
+    "counts": {
+      "B": 26,
+      "IR": 14,
+      "N": 0,
+      "OR": 207
+    },
+    "total": 247,
+    "entropy_bits": 0.7902044713302843,
+    "entropy_normalized": 0.39510223566514213,
+    "selected": false,
+    "candidates": [
+      "OR",
+      "B"
+    ],
+    "runner_up_tied": false
+  },
+  {
+    "file": "E",
+    "initial": "OR",
+    "counts": {
+      "B": 29,
+      "IR": 10,
+      "N": 0,
+      "OR": 208
+    },
+    "total": 247,
+    "entropy_bits": 0.7589251620262956,
+    "entropy_normalized": 0.3794625810131478,
+    "selected": false,
+    "candidates": [
+      "OR",
+      "B"
+    ],
+    "runner_up_tied": false
+  },
+  {
+    "file": "J",
+    "initial": "OR",
+    "counts": {
+      "B": 27,
+      "IR": 0,
+      "N": 0,
+      "OR": 220
+    },
+    "total": 247,
+    "entropy_bits": 0.49783646424120087,
+    "entropy_normalized": 0.24891823212060044,
+    "selected": false,
+    "candidates": [
+      "OR",
+      "B"
+    ],
+    "runner_up_tied": false
+  },
+  {
+    "file": "P",
+    "initial": "B",
+    "counts": {
+      "B": 231,
+      "IR": 1,
+      "N": 0,
+      "OR": 15
+    },
+    "total": 247,
+    "entropy_bits": 0.36797295020315096,
+    "entropy_normalized": 0.18398647510157548,
+    "selected": false,
+    "candidates": [
+      "B",
+      "OR"
+    ],
+    "runner_up_tied": false
+  },
+  {
+    "file": "C",
+    "initial": "OR",
+    "counts": {
+      "B": 11,
+      "IR": 3,
+      "N": 0,
+      "OR": 233
+    },
+    "total": 247,
+    "entropy_bits": 0.35661011817730504,
+    "entropy_normalized": 0.17830505908865252,
+    "selected": false,
+    "candidates": [
+      "OR",
+      "B"
+    ],
+    "runner_up_tied": false
+  },
+  {
+    "file": "D",
+    "initial": "B",
+    "counts": {
+      "B": 239,
+      "IR": 0,
+      "N": 0,
+      "OR": 8
+    },
+    "total": 247,
+    "entropy_bits": 0.2062329517976375,
+    "entropy_normalized": 0.10311647589881875,
+    "selected": false,
+    "candidates": [
+      "B",
+      "OR"
+    ],
+    "runner_up_tied": false
+  },
+  {
+    "file": "A",
+    "initial": "B",
+    "counts": {
+      "B": 240,
+      "IR": 6,
+      "N": 0,
+      "OR": 1
+    },
+    "total": 247,
+    "entropy_bits": 0.2027659443362106,
+    "entropy_normalized": 0.1013829721681053,
+    "selected": false,
+    "candidates": [
+      "B",
+      "IR"
+    ],
+    "runner_up_tied": false
+  },
+  {
+    "file": "M",
+    "initial": "B",
+    "counts": {
+      "B": 241,
+      "IR": 0,
+      "N": 0,
+      "OR": 6
+    },
+    "total": 247,
+    "entropy_bits": 0.1649012192942012,
+    "entropy_normalized": 0.0824506096471006,
+    "selected": false,
+    "candidates": [
+      "B",
+      "OR"
+    ],
+    "runner_up_tied": false
+  },
+  {
+    "file": "F",
+    "initial": "B",
+    "counts": {
+      "B": 245,
+      "IR": 0,
+      "N": 0,
+      "OR": 2
+    },
+    "total": 247,
+    "entropy_bits": 0.06789640139994163,
+    "entropy_normalized": 0.033948200699970815,
+    "selected": false,
+    "candidates": [
+      "B",
+      "OR"
+    ],
+    "runner_up_tied": false
+  },
+  {
+    "file": "K",
+    "initial": "B",
+    "counts": {
+      "B": 246,
+      "IR": 1,
+      "N": 0,
+      "OR": 0
+    },
+    "total": 247,
+    "entropy_bits": 0.038008655416851764,
+    "entropy_normalized": 0.019004327708425882,
+    "selected": false,
+    "candidates": [
+      "B",
+      "IR"
+    ],
+    "runner_up_tied": false
+  }
+]

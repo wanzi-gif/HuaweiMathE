@@ -1,0 +1,26 @@
+# 凭据（绝不提交）
+python_achieve/.env
+.env
+
+# 数据集：体积大，请从竞赛官方渠道获取
+data/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# 前端依赖与本地构建缓存
+python_achieve/webapp/frontend/node_modules/
+python_achieve/webapp/frontend/.vite/
+
+# 运行时产物
+python_achieve/webapp/backend/jobs.db
+python_achieve/output/uploads/
+**/llm_cache/
+python_achieve/output/jobs/
+*.log
+
+# 系统文件
+.DS_Store
+Thumbs.db

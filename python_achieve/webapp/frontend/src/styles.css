@@ -1,0 +1,93 @@
+:root {
+  --bg: #f3f6fa;
+  --panel: #ffffff;
+  --ink: #172033;
+  --muted: #6b7788;
+  --line: #e2e8f0;
+  --brand: #1f6feb;
+  --brand-soft: #e8f0fe;
+  --warn: #b7791f;
+  --warn-soft: #fff7e6;
+  --ok: #1f8a5b;
+  --shadow: 0 8px 24px rgba(20, 35, 60, 0.07);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app { height: 100%; margin: 0; }
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.page {
+  padding: 18px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.page-title {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.page-sub {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.grid {
+  display: grid;
+  gap: 14px;
+}
+
+.metric-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+
+.metric-card .label { font-size: 12px; color: var(--muted); }
+.metric-card .value { font-size: 24px; font-weight: 700; margin-top: 6px; }
+.metric-card .hint { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+.tag-soft {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: var(--brand-soft);
+  color: #1f5bb5;
+}
+
+.tag-warn {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.chart { width: 100%; }
+
+.muted { color: var(--muted); }
+.mono { font-family: Consolas, "Courier New", monospace; }
+
+@media (max-width: 900px) {
+  .page { padding: 12px; }
+}

@@ -1,0 +1,174 @@
+{
+  "model": "Qwen/Qwen3.5-27B",
+  "elapsed_sec": 626.2,
+  "categories": {
+    "单项查询": {
+      "agent": {
+        "n": 30,
+        "pass_rate": 1.0,
+        "tool_recall": 1.0,
+        "tool_precision": 1.0,
+        "citation_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_citations": 3.97,
+        "fallback_rate": 0.0,
+        "refuse_rate": 0.0,
+        "p50_ms": 4634.0,
+        "p95_ms": 12272.8
+      },
+      "baseline": {
+        "n": 30,
+        "pass_rate": 1.0,
+        "tool_recall": 1.0,
+        "tool_precision": 1.0,
+        "citation_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_citations": 2.8,
+        "fallback_rate": null,
+        "refuse_rate": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0
+      }
+    },
+    "组合查询": {
+      "agent": {
+        "n": 25,
+        "pass_rate": 0.8,
+        "tool_recall": 0.88,
+        "tool_precision": 0.81,
+        "citation_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_citations": 5.84,
+        "fallback_rate": 0.0,
+        "refuse_rate": 0.0,
+        "p50_ms": 11213.1,
+        "p95_ms": 17729.4
+      },
+      "baseline": {
+        "n": 25,
+        "pass_rate": 0.0,
+        "tool_recall": 0.2,
+        "tool_precision": 0.5,
+        "citation_rate": 0.8,
+        "hallucination_rate": 0.0,
+        "avg_citations": 3.04,
+        "fallback_rate": null,
+        "refuse_rate": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0
+      }
+    },
+    "多轮追问": {
+      "agent": {
+        "n": 20,
+        "pass_rate": 1.0,
+        "tool_recall": 1.0,
+        "tool_precision": 0.8,
+        "citation_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_citations": 4.3,
+        "fallback_rate": 0.0,
+        "refuse_rate": 0.0,
+        "p50_ms": 4639.1,
+        "p95_ms": 13252.5
+      },
+      "baseline": {
+        "n": 20,
+        "pass_rate": 0.6,
+        "tool_recall": 0.6,
+        "tool_precision": 0.75,
+        "citation_rate": 0.8,
+        "hallucination_rate": 0.0,
+        "avg_citations": 3.2,
+        "fallback_rate": null,
+        "refuse_rate": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0
+      }
+    },
+    "证据不足": {
+      "agent": {
+        "n": 15,
+        "pass_rate": 1.0,
+        "tool_recall": 0.0,
+        "tool_precision": 0.0,
+        "citation_rate": 0.0667,
+        "hallucination_rate": 0.0,
+        "avg_citations": 0.4,
+        "fallback_rate": 0.0,
+        "refuse_rate": 0.3333,
+        "p50_ms": 755.9,
+        "p95_ms": 2077.5
+      },
+      "baseline": {
+        "n": 15,
+        "pass_rate": 1.0,
+        "tool_recall": 0.0,
+        "tool_precision": 0.0,
+        "citation_rate": 0.0,
+        "hallucination_rate": 0.0,
+        "avg_citations": 0.0,
+        "fallback_rate": null,
+        "refuse_rate": 0.3333,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0
+      }
+    },
+    "切换文件": {
+      "agent": {
+        "n": 10,
+        "pass_rate": 1.0,
+        "tool_recall": 1.0,
+        "tool_precision": 1.0,
+        "citation_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_citations": 2.0,
+        "fallback_rate": 0.0,
+        "refuse_rate": 0.0,
+        "p50_ms": 3279.8,
+        "p95_ms": 5048.6
+      },
+      "baseline": {
+        "n": 10,
+        "pass_rate": 1.0,
+        "tool_recall": 1.0,
+        "tool_precision": 1.0,
+        "citation_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "avg_citations": 1.0,
+        "fallback_rate": null,
+        "refuse_rate": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0
+      }
+    }
+  },
+  "overall": {
+    "agent": {
+      "n": 100,
+      "pass_rate": 0.95,
+      "tool_recall": 0.9647,
+      "tool_precision": 0.8866,
+      "citation_rate": 0.86,
+      "hallucination_rate": 0.0,
+      "avg_citations": 3.77,
+      "fallback_rate": 0.0,
+      "refuse_rate": 0.05,
+      "p50_ms": 4845.9,
+      "p95_ms": 14460.7
+    },
+    "baseline": {
+      "n": 100,
+      "pass_rate": 0.67,
+      "tool_recall": 0.6706,
+      "tool_precision": 0.8158,
+      "citation_rate": 0.76,
+      "hallucination_rate": 0.0,
+      "avg_citations": 2.34,
+      "fallback_rate": null,
+      "refuse_rate": 0.05,
+      "p50_ms": 0.0,
+      "p95_ms": 0.0
+    }
+  }
+}

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q5 诊断对话</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --panel: #ffffff;
+    --ink: #1b2430;
+    --muted: #6b7785;
+    --line: #e3e8ef;
+    --brand: #1f6feb;
+    --brand-soft: #e8f0fe;
+    --warn: #b7791f;
+    --warn-soft: #fff7e6;
+    --ok: #1f8a5b;
+    --shadow: 0 8px 24px rgba(20, 35, 60, .08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    height: 58px;
+    background: #0f1b2d;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 14px;
+    flex: 0 0 auto;
+  }
+  header h1 { font-size: 16px; margin: 0; font-weight: 600; letter-spacing: .3px; }
+  header .sub { color: #9db0c8; font-size: 12px; }
+  header .status { margin-left: auto; font-size: 12px; color: #b9c7da; display: flex; gap: 14px; align-items: center; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #38c172; display: inline-block; margin-right: 5px; }
+  .dot.bad { background: #e3342f; }
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 14px;
+    padding: 14px;
+    min-height: 0;
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    min-height: 0;
+  }
+  .sidebar { display: flex; flex-direction: column; overflow: hidden; }
+  .sidebar-head { padding: 14px 14px 8px; border-bottom: 1px solid var(--line); }
+  .sidebar-head h2 { font-size: 13px; margin: 0 0 4px; }
+  .sidebar-head p { margin: 0; font-size: 11px; color: var(--muted); line-height: 1.5; }
+  .file-list { overflow-y: auto; padding: 8px; }
+  .file-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 10px; border-radius: 9px; cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .file-item:hover { background: #f5f8ff; }
+  .file-item.active { background: var(--brand-soft); border-color: #b9d2ff; }
+  .file-letter {
+    width: 30px; height: 30px; border-radius: 8px; flex: 0 0 auto;
+    display: grid; place-items: center; font-weight: 700; font-size: 13px;
+    background: #edf1f7; color: #334155;
+  }
+  .file-item.active .file-letter { background: var(--brand); color: #fff; }
+  .file-meta { flex: 1; min-width: 0; }
+  .file-meta .name { font-size: 12px; display: flex; justify-content: space-between; gap: 6px; }
+  .file-meta .tag { font-size: 10px; color: var(--warn); background: var(--warn-soft); padding: 1px 5px; border-radius: 999px; }
+  .bar { height: 4px; background: #edf1f7; border-radius: 999px; margin-top: 5px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: #7aa7ff; border-radius: 999px; }
+  .file-item.active .bar > i { background: var(--brand); }
+  .workspace { display: flex; flex-direction: column; overflow: hidden; }
+  .summary {
+    padding: 14px 16px; border-bottom: 1px solid var(--line);
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px;
+  }
+  .summary h3 { margin: 0 0 6px; font-size: 14px; }
+  .kv { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted); }
+  .kv b { color: var(--ink); font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip {
+    border: 1px solid #cfe0ff; background: #f4f8ff; color: #1f5bb5;
+    border-radius: 999px; padding: 4px 9px; font-size: 11px; cursor: pointer;
+  }
+  .chip:hover { background: #e8f0fe; }
+  .dist { display: grid; gap: 5px; }
+  .dist-row { display: grid; grid-template-columns: 34px 1fr 40px; gap: 8px; align-items: center; font-size: 11px; }
+  .dist-row .track { height: 7px; background: #edf1f7; border-radius: 999px; overflow: hidden; }
+  .dist-row .track > i { display: block; height: 100%; background: #5b8def; }
+  .dist-row .val { color: var(--muted); text-align: right; }
+  .chat { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .msg { display: flex; gap: 8px; max-width: 86%; }
+  .msg.user { align-self: flex-end; flex-direction: row-reverse; }
+  .avatar {
+    width: 26px; height: 26px; border-radius: 8px; flex: 0 0 auto;
+    display: grid; place-items: center; font-size: 11px; font-weight: 700;
+    background: #e8eef8; color: #35507a;
+  }
+  .msg.user .avatar { background: #dcecff; color: #1f5bb5; }
+  .bubble {
+    background: #f6f8fb; border: 1px solid var(--line); border-radius: 10px;
+    padding: 9px 11px; font-size: 13px; line-height: 1.65; white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .msg.user .bubble { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .bubble .meta { display: block; margin-top: 6px; font-size: 10px; color: var(--muted); }
+  .msg.user .bubble .meta { color: #dbe9ff; }
+  .composer { border-top: 1px solid var(--line); padding: 10px 12px; display: flex; gap: 8px; align-items: flex-end; }
+  .composer textarea {
+    flex: 1; resize: none; border: 1px solid var(--line); border-radius: 10px;
+    padding: 9px 11px; font-size: 13px; font-family: inherit; line-height: 1.5;
+    min-height: 40px; max-height: 110px; outline: none;
+  }
+  .composer textarea:focus { border-color: #9dc0ff; box-shadow: 0 0 0 3px #e8f0fe; }
+  .composer button {
+    border: 0; background: var(--brand); color: #fff; border-radius: 10px;
+    padding: 10px 16px; font-size: 13px; cursor: pointer; height: 40px;
+  }
+  .composer button:disabled { opacity: .55; cursor: not-allowed; }
+  .hint { font-size: 11px; color: var(--muted); padding: 0 16px 10px; }
+  .empty { color: var(--muted); font-size: 12px; padding: 20px; text-align: center; }
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; }
+    .sidebar { max-height: 220px; }
+    .summary { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Q5 诊断对话</h1>
+  <span class="sub">高熵文件 · 证据检索 · 复核建议</span>
+  <div class="status">
+    <span id="health"><span class="dot"></span>连接中</span>
+    <span id="currentFile">未选择文件</span>
+  </div>
+</header>
+
+<main>
+  <aside class="panel sidebar">
+    <div class="sidebar-head">
+      <h2>目标文件</h2>
+      <p>按归一化熵降序。琥珀色标记为高熵复核对象。</p>
+    </div>
+    <div class="file-list" id="fileList"><div class="empty">加载中…</div></div>
+  </aside>
+
+  <section class="panel workspace">
+    <div class="summary">
+      <div>
+        <h3 id="fileTitle">请选择文件</h3>
+        <div class="kv" id="fileKv"></div>
+        <div class="chips" id="quickChips"></div>
+      </div>
+      <div class="dist" id="dist"></div>
+    </div>
+    <div class="chat" id="chat"></div>
+    <div class="hint">回答只基于问题五证据；不改变模型标签。LLM 不可用时自动回退模板。</div>
+    <div class="composer">
+      <textarea id="input" rows="1" placeholder="问：为什么这个文件是高熵？"></textarea>
+      <button id="send">发送</button>
+    </div>
+  </section>
+</main>
+
+<script>
+const state = { files: [], current: null, detail: null, history: [], busy: false };
+const $ = (id) => document.getElementById(id);
+const CLASSES = { B: "滚动体故障", IR: "内圈故障", N: "正常", OR: "外圈故障" };
+
+function addMessage(role, text, meta) {
+  const wrap = document.createElement("div");
+  wrap.className = "msg " + role;
+  const avatar = document.createElement("div");
+  avatar.className = "avatar";
+  avatar.textContent = role === "user" ? "我" : "AI";
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.textContent = text;
+  if (meta) {
+    const m = document.createElement("span");
+    m.className = "meta";
+    m.textContent = meta;
+    bubble.appendChild(m);
+  }
+  wrap.appendChild(avatar);
+  wrap.appendChild(bubble);
+  $("chat").appendChild(wrap);
+  $("chat").scrollTop = $("chat").scrollHeight;
+}
+
+function renderFiles() {
+  const box = $("fileList");
+  box.innerHTML = "";
+  if (!state.files.length) {
+    box.innerHTML = '<div class="empty">暂无证据文件</div>';
+    return;
+  }
+  state.files.forEach((item) => {
+    const row = document.createElement("div");
+    row.className = "file-item" + (item.file === state.current ? " active" : "");
+    row.onclick = () => selectFile(item.file);
+    const letter = document.createElement("div");
+    letter.className = "file-letter";
+    letter.textContent = item.file;
+    const meta = document.createElement("div");
+    meta.className = "file-meta";
+    const name = document.createElement("div");
+    name.className = "name";
+    const nm = document.createElement("span");
+    nm.textContent = "文件 " + item.file;
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = item.selected ? "高熵" : (item.initial || "");
+    name.appendChild(nm);
+    name.appendChild(tag);
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    const fill = document.createElement("i");
+    fill.style.width = Math.max(3, Math.min(100, (item.entropy_norm || 0) * 100)) + "%";
+    bar.appendChild(fill);
+    meta.appendChild(name);
+    meta.appendChild(bar);
+    row.appendChild(letter);
+    row.appendChild(meta);
+    box.appendChild(row);
+  });
+}
+
+function renderDetail() {
+  const d = state.detail;
+  if (!d) return;
+  $("currentFile").textContent = "当前文件 " + d.file;
+  $("fileTitle").textContent = `文件 ${d.file} · ${CLASSES[d.prediction.label] || d.prediction.label}`;
+  $("fileKv").innerHTML = "";
+  const kv = [
+    ["初判", `${d.prediction.label}（${CLASSES[d.prediction.label] || d.prediction.label}）`],
+    ["置信度", d.prediction.confidence != null ? d.prediction.confidence + "%" : "—"],
+    ["归一化熵", Number(d.screening.entropy_norm || 0).toFixed(4)],
+    ["margin", Number(d.screening.margin || 0).toFixed(4)],
+    ["候选", (d.screening.candidates || []).join(" / ")],
+  ];
+  kv.forEach(([k, v]) => {
+    const span = document.createElement("span");
+    span.textContent = k + "：";
+    const b = document.createElement("b");
+    b.textContent = v;
+    span.appendChild(b);
+    $("fileKv").appendChild(span);
+  });
+
+  const chips = ["为什么这个文件是高熵？", "有哪些相似案例？", "SHAP 依据是什么？", "生成一段复核意见"];
+  $("quickChips").innerHTML = "";
+  chips.forEach((text) => {
+    const chip = document.createElement("button");
+    chip.className = "chip";
+    chip.textContent = text;
+    chip.onclick = () => sendQuestion(text);
+    $("quickChips").appendChild(chip);
+  });
+
+  $("dist").innerHTML = "";
+  const counts = d.screening.counts || {};
+  const total = d.screening.total || 1;
+  ["B", "IR", "N", "OR"].forEach((label) => {
+    const value = counts[label] || 0;
+    const row = document.createElement("div");
+    row.className = "dist-row";
+    const name = document.createElement("span");
+    name.textContent = label;
+    const track = document.createElement("div");
+    track.className = "track";
+    const fill = document.createElement("i");
+    fill.style.width = (value / total * 100) + "%";
+    track.appendChild(fill);
+    const val = document.createElement("span");
+    val.className = "val";
+    val.textContent = value;
+    row.appendChild(name);
+    row.appendChild(track);
+    row.appendChild(val);
+    $("dist").appendChild(row);
+  });
+}
+
+async function selectFile(file) {
+  state.current = file;
+  state.history = [];
+  renderFiles();
+  $("chat").innerHTML = "";
+  $("fileTitle").textContent = "加载中…";
+  $("fileKv").innerHTML = "";
+  $("quickChips").innerHTML = "";
+  $("dist").innerHTML = "";
+  try {
+    const resp = await fetch(`/api/q5/files/${encodeURIComponent(file)}`);
+    if (!resp.ok) throw new Error(await resp.text());
+    state.detail = await resp.json();
+    renderDetail();
+    addMessage("assistant", `已加载文件 ${file}。可以问“为什么它是高熵”“有哪些相似案例”或“SHAP 依据是什么”。`,
+      "模板 · 证据 E1–E6");
+  } catch (err) {
+    addMessage("assistant", "加载失败：" + err.message, "系统");
+  }
+}
+
+async function sendQuestion(text) {
+  if (state.busy || !state.current) return;
+  const question = (text || $("input").value).trim();
+  if (!question) return;
+  $("input").value = "";
+  state.busy = true;
+  $("send").disabled = true;
+  addMessage("user", question);
+  state.history.push({ role: "user", content: question });
+  const loading = document.createElement("div");
+  loading.className = "msg assistant";
+  loading.id = "loadingMsg";
+  loading.innerHTML = '<div class="avatar">AI</div><div class="bubble">正在检索证据…</div>';
+  $("chat").appendChild(loading);
+  $("chat").scrollTop = $("chat").scrollHeight;
+
+  try {
+    const resp = await fetch("/api/q5/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        file: state.current,
+        question,
+        history: state.history.slice(-6),
+        use_llm: true,
+      }),
+    });
+    if (!resp.ok) throw new Error(await resp.text());
+    const data = await resp.json();
+    loading.remove();
+    const meta = data.mode === "llm"
+      ? `Qwen · ${data.model || "LLM"} · ${data.citations.join(" ")}`
+      : `模板回退 · ${data.citations.join(" ")}`;
+    addMessage("assistant", data.answer, meta);
+    state.history.push({ role: "assistant", content: data.answer });
+  } catch (err) {
+    loading.remove();
+    addMessage("assistant", "请求失败：" + err.message, "系统");
+  } finally {
+    state.busy = false;
+    $("send").disabled = false;
+    $("input").focus();
+  }
+}
+
+async function boot() {
+  try {
+    const health = await fetch("/api/health").then((r) => r.json());
+    $("health").innerHTML = `<span class="dot ${health.llm_configured ? "" : "bad"}"></span>` +
+      (health.llm_configured ? "LLM 已配置" : "模板模式");
+  } catch (err) {
+    $("health").innerHTML = '<span class="dot bad"></span>后端未连接';
+  }
+  try {
+    const resp = await fetch("/api/q5/files");
+    if (!resp.ok) throw new Error(await resp.text());
+    state.files = await resp.json();
+    renderFiles();
+    if (state.files.length) selectFile(state.files[0].file);
+  } catch (err) {
+    $("fileList").innerHTML = '<div class="empty">加载失败：' + err.message + '</div>';
+  }
+}
+
+$("send").onclick = () => sendQuestion();
+$("input").addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendQuestion();
+  }
+});
+boot();
+</script>
+</body>
+</html>
